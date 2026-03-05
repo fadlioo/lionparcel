@@ -1,0 +1,6 @@
+robotframework==7.1.1
+robotframework-requests==0.9.7
+robotframework-seleniumlibrary==6.6.1
+webdriver-manager==4.0.2
+robotframework-appiumlibrary==3.2.1
+Appium-Python-Client==5.2.7

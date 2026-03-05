@@ -1,0 +1,217 @@
+# Test Cases — SauceDemo Buyer Journey
+
+## TC-001: Successful Login with Valid Credentials
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Critical                                         |
+| **Precondition** | User is on https://www.saucedemo.com          |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Enter username: `standard_user` | Username field populated |
+| 2 | Enter password: `secret_sauce` | Password field populated (masked) |
+| 3 | Click "Login" button | User is redirected to Products page |
+
+---
+
+## TC-002: Login with Locked Out User
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User is on the login page                     |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Enter username: `locked_out_user` | Username field populated |
+| 2 | Enter password: `secret_sauce` | Password field populated |
+| 3 | Click "Login" button | Error message: "Sorry, this user has been locked out" |
+
+---
+
+## TC-003: Login with Invalid Credentials
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User is on the login page                     |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Enter username: `invalid_user` | Username field populated |
+| 2 | Enter password: `wrong_pass` | Password field populated |
+| 3 | Click "Login" button | Error message displayed about incorrect credentials |
+
+---
+
+## TC-004: Browse Products After Login
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User is logged in as `standard_user`          |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Observe product inventory page | Product list is displayed with items |
+| 2 | Verify product details | Each product shows name, description, price, and "Add to cart" button |
+
+---
+
+## TC-005: Add Single Product to Cart
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Critical                                         |
+| **Precondition** | User is logged in and on the Products page    |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click "Add to cart" on "Sauce Labs Backpack" | Button changes to "Remove" |
+| 2 | Check cart badge icon | Badge shows "1" |
+
+---
+
+## TC-006: Add Multiple Products to Cart
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User is logged in and on the Products page    |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click "Add to cart" on "Sauce Labs Backpack" | Button changes to "Remove", badge shows "1" |
+| 2 | Click "Add to cart" on "Sauce Labs Bike Light" | Button changes to "Remove", badge shows "2" |
+
+---
+
+## TC-007: Remove Product from Cart
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User has at least one product in cart         |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click "Remove" on a product | Button changes back to "Add to cart" |
+| 2 | Check cart badge icon | Badge count decreases by 1 (or disappears if 0) |
+
+---
+
+## TC-008: View Shopping Cart
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Critical                                         |
+| **Precondition** | User has products in cart                     |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click the cart icon in the top-right | Cart page is displayed |
+| 2 | Verify cart contents | Added products are listed with name, quantity, and price |
+| 3 | Verify "Checkout" button is present | Checkout button is visible |
+
+---
+
+## TC-009: Proceed to Checkout from Cart
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Critical                                         |
+| **Precondition** | User is on the Cart page with items           |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click "Checkout" button | Checkout: Your Information page is displayed |
+| 2 | Verify form fields | First Name, Last Name, and Zip/Postal Code fields are visible |
+
+---
+
+## TC-010: Fill Checkout Information and Continue
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Critical                                         |
+| **Precondition** | User is on the Checkout Information page      |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Enter First Name: `John` | Field populated |
+| 2 | Enter Last Name: `Doe` | Field populated |
+| 3 | Enter Zip/Postal Code: `12345` | Field populated |
+| 4 | Click "Continue" button | Checkout: Overview page is displayed |
+
+---
+
+## TC-011: Checkout with Missing Information
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User is on the Checkout Information page      |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Leave First Name empty | — |
+| 2 | Click "Continue" button | Error message: "Error: First Name is required" |
+
+---
+
+## TC-012: Verify Order Summary
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | High                                             |
+| **Precondition** | User is on the Checkout Overview page         |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Verify product list | Correct products are listed |
+| 2 | Verify pricing | Item total, tax, and total price are displayed correctly |
+| 3 | Verify "Finish" button is present | Finish button is visible |
+
+---
+
+## TC-013: Complete Order Successfully
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Critical                                         |
+| **Precondition** | User is on the Checkout Overview page         |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click "Finish" button | Order Confirmation page is displayed |
+| 2 | Verify success message | "Thank you for your order!" is displayed |
+| 3 | Verify "Back Home" button | Button to return to products is visible |
+
+---
+
+## TC-014: Return to Products After Order
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Medium                                           |
+| **Precondition** | User is on the Order Confirmation page        |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click "Back Home" button | User is redirected to the Products page |
+| 2 | Verify cart is empty | Cart badge is not displayed |
+
+---
+
+## TC-015: Logout After Purchase
+
+| Field         | Details                                          |
+|---------------|--------------------------------------------------|
+| **Priority**  | Medium                                           |
+| **Precondition** | User is logged in                             |
+
+| Step | Action | Expected Result |
+|------|--------|-----------------|
+| 1 | Click hamburger menu (☰) | Side menu opens |
+| 2 | Click "Logout" | User is redirected to the login page |

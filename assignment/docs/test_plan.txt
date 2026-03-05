@@ -1,0 +1,96 @@
+# Test Plan — SauceDemo Shopping Cart Checkout
+
+## 1. Introduction
+
+### 1.1 Purpose
+This test plan outlines the testing strategy for the Shopping Cart Checkout feature on [SauceDemo](https://www.saucedemo.com). The goal is to ensure that the buyer journey — from login to order confirmation — functions correctly and provides a reliable user experience.
+
+### 1.2 Scope
+- **In Scope**: Login, product browsing, add to cart, cart management, checkout process, order confirmation
+- **Out of Scope**: Payment gateway integration (simulated), account registration, backend/database testing
+
+### 1.3 Objectives
+- Verify the complete buyer journey (end-to-end)
+- Validate input handling on checkout forms
+- Ensure proper error handling and messaging
+- Confirm cart management functionality
+
+---
+
+## 2. Test Environment
+
+| Component      | Details                              |
+|----------------|--------------------------------------|
+| Application    | https://www.saucedemo.com            |
+| Browser        | Google Chrome (latest)               |
+| OS             | Windows 10/11                        |
+| Test Framework | Robot Framework + SeleniumLibrary    |
+| Language       | Python                               |
+
+### 2.1 Test Credentials
+
+| Username         | Type           | Description                    |
+|------------------|----------------|--------------------------------|
+| standard_user    | Standard       | Normal access, primary testing |
+| locked_out_user  | Locked Out     | Access denied testing          |
+| problem_user     | Problem User   | UI glitch/bug testing          |
+| performance_glitch_user | Performance | Slow response testing    |
+
+**Password (all users)**: `secret_sauce`
+
+---
+
+## 3. Test Strategy
+
+### 3.1 Test Types
+- **Functional Testing**: Verify all features work as specified
+- **UI Testing**: Verify elements render correctly
+- **Negative Testing**: Verify proper error handling for invalid inputs
+- **Regression Testing**: Ensure changes don't break existing flows
+
+### 3.2 Test Approach
+- Gherkin-style BDD (Given/When/Then) for readability
+- Automated using Robot Framework
+- Tests executed locally with Chrome WebDriver
+
+### 3.3 Entry Criteria
+- Test environment is accessible
+- Chrome browser and WebDriver installed
+- Robot Framework dependencies installed
+
+### 3.4 Exit Criteria
+- All critical and high-priority test cases pass
+- No open Severity 1 or 2 defects
+- Test report generated and reviewed
+
+---
+
+## 4. Test Schedule
+
+| Phase                | Timeline    |
+|----------------------|-------------|
+| Test Plan Review     | Day 1       |
+| Test Case Design     | Day 1-2     |
+| Test Automation      | Day 2-3     |
+| Test Execution       | Day 3-4     |
+| Bug Reporting        | Day 4       |
+| Test Report          | Day 5       |
+
+---
+
+## 5. Risks & Mitigation
+
+| Risk                               | Impact | Mitigation                                |
+|------------------------------------|--------|-------------------------------------------|
+| SauceDemo site unavailable         | High   | Use local screenshots for evidence        |
+| Chrome WebDriver version mismatch  | Medium | Use webdriver-manager for auto-management |
+| Network latency causing timeouts   | Medium | Use adequate wait times in tests          |
+| Element locator changes            | Low    | Use stable locator strategies (ID-based)  |
+
+---
+
+## 6. Deliverables
+- Test Plan (this document)
+- Test Cases document
+- Automated test scripts (`.robot` files)
+- Test execution report (Robot Framework output)
